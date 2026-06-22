@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+
+  <data name="Home"><value>首页</value></data>
+  <data name="Products"><value>产品</value></data>
+  <data name="About"><value>关于我们</value></data>
+  <data name="Cart"><value>购物车</value></data>
+  <data name="MyOrders"><value>我的订单</value></data>
+  <data name="MyProfile"><value>个人资料</value></data>
+  <data name="Login"><value>登录</value></data>
+  <data name="Register"><value>注册</value></data>
+  <data name="Logout"><value>退出</value></data>
+  <data name="Admin"><value>管理员</value></data>
+  <data name="Language"><value>语言</value></data>
+
+  <data name="Dashboard"><value>仪表板</value></data>
+  <data name="Categories"><value>分类</value></data>
+  <data name="Orders"><value>订单</value></data>
+  <data name="Users"><value>用户</value></data>
+
+  <data name="WelcomeTo"><value>欢迎来到</value></data>
+  <data name="HeroSubtitle"><value>以无与伦比的价格发现最新的科技产品。从笔记本电脑到智能手表，应有尽有。</value></data>
+  <data name="ShopNow"><value>立即购买</value></data>
+  <data name="LearnMore"><value>了解更多</value></data>
+  <data name="FastDelivery"><value>快速配送</value></data>
+  <data name="FastDeliveryDesc"><value>2-3个工作日内收到您的订单</value></data>
+  <data name="SecurePayment"><value>安全支付</value></data>
+  <data name="SecurePaymentDesc"><value>100%安全的支付方式</value></data>
+  <data name="EasyReturns"><value>轻松退货</value></data>
+  <data name="EasyReturnsDesc"><value>30天轻松退货政策</value></data>
+  <data name="Support247"><value>24/7支持</value></data>
+  <data name="Support247Desc"><value>随时为您服务</value></data>
+  <data name="ShopByCategory"><value>按类别购物</value></data>
+  <data name="FeaturedProducts"><value>精选产品</value></data>
+  <data name="ViewAll"><value>查看全部</value></data>
+
+  <data name="Search"><value>搜索</value></data>
+  <data name="SearchPlaceholder"><value>搜索产品...</value></data>
+  <data name="Filters"><value>筛选</value></data>
+  <data name="AllProducts"><value>所有产品</value></data>
+  <data name="SortBy"><value>排序方式</value></data>
+  <data name="Newest"><value>最新</value></data>
+  <data name="PriceLowToHigh"><value>价格：从低到高</value></data>
+  <data name="PriceHighToLow"><value>价格：从高到低</value></data>
+  <data name="NameAZ"><value>名称 (A-Z)</value></data>
+  <data name="OurProducts"><value>我们的产品</value></data>
+  <data name="ProductsCount"><value>件产品</value></data>
+  <data name="NoProductsFound"><value>未找到产品</value></data>
+  <data name="TryAdjustingFilters"><value>请尝试调整筛选条件</value></data>
+  <data name="OutOfStock"><value>缺货</value></data>
+  <data name="LowStock"><value>库存不足</value></data>
+  <data name="Details"><value>详情</value></data>
+  <data name="View"><value>查看</value></data>
+  <data name="InStock"><value>有货</value></data>
+  <data name="Available"><value>可用</value></data>
+  <data name="OnlyLeft"><value>仅剩 {0} 件！</value></data>
+  <data name="Description"><value>描述</value></data>
+  <data name="Quantity"><value>数量</value></data>
+  <data name="AddToCart"><value>加入购物车</value></data>
+  <data name="LoginToBuy"><value>登录购买</value></data>
+  <data name="CurrentlyUnavailable"><value>暂时缺货</value></data>
+
+  <data name="ShoppingCart"><value>购物车</value></data>
+  <data name="YourCartIsEmpty"><value>您的购物车是空的</value></data>
+  <data name="CartEmptyDesc"><value>看起来您还没有添加任何商品。</value></data>
+  <data name="StartShopping"><value>开始购物</value></data>
+  <data name="Product"><value>产品</value></data>
+  <data name="Price"><value>价格</value></data>
+  <data name="Subtotal"><value>小计</value></data>
+  <data name="ContinueShopping"><value>继续购物</value></data>
+  <data name="OrderSummary"><value>订单摘要</value></data>
+  <data name="Shipping"><value>运费</value></data>
+  <data name="Free"><value>免费</value></data>
+  <data name="Total"><value>总计</value></data>
+  <data name="ProceedToCheckout"><value>去结账</value></data>
+
+  <data name="Checkout"><value>结账</value></data>
+  <data name="ShippingInformation"><value>配送信息</value></data>
+  <data name="FullName"><value>全名</value></data>
+  <data name="ShippingAddress"><value>配送地址</value></data>
+  <data name="PhoneNumber"><value>电话号码</value></data>
+  <data name="OrderNotes"><value>订单备注（可选）</value></data>
+  <data name="PaymentMethod"><value>支付方式</value></data>
+  <data name="CashOnDelivery"><value>货到付款</value></data>
+  <data name="CashOnDeliveryDesc"><value>收到订单时付款</value></data>
+  <data name="CreditCard"><value>信用卡</value></data>
+  <data name="CreditCardDesc"><value>仅为演示 - 不会实际扣款</value></data>
+  <data name="PlaceOrder"><value>提交订单</value></data>
+  <data name="ThankYouForOrder"><value>感谢您的订单！</value></data>
+  <data name="OrderPlacedSuccessfully"><value>您的订单已成功提交。</value></data>
+  <data name="OrderNumber"><value>订单号</value></data>
+
+  <data name="ViewMyOrders"><value>查看我的订单</value></data>
+  <data name="NoOrdersYet"><value>暂无订单</value></data>
+  <data name="OrderHash"><value>订单号 #</value></data>
+  <data name="Date"><value>日期</value></data>
+  <data name="Items"><value>商品</value></data>
+  <data name="Status"><value>状态</value></data>
+  <data name="Pending"><value>待处理</value></data>
+  <data name="Processing"><value>处理中</value></data>
+  <data name="Shipped"><value>已发货</value></data>
+  <data name="Delivered"><value>已送达</value></data>
+  <data name="Cancelled"><value>已取消</value></data>
+  <data name="CancelOrder"><value>取消订单</value></data>
+
+  <data name="FooterTagline"><value>您的一站式科技商店。优质产品，价格实惠。</value></data>
+  <data name="QuickLinks"><value>快速链接</value></data>
+  <data name="Contact"><value>联系我们</value></data>
+  <data name="Privacy"><value>隐私政策</value></data>
+  <data name="AllRightsReserved"><value>版权所有。</value></data>
+</root>

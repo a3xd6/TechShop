@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+
+  <data name="Home"><value>Inicio</value></data>
+  <data name="Products"><value>Productos</value></data>
+  <data name="About"><value>Acerca de</value></data>
+  <data name="Cart"><value>Carrito</value></data>
+  <data name="MyOrders"><value>Mis Pedidos</value></data>
+  <data name="MyProfile"><value>Mi Perfil</value></data>
+  <data name="Login"><value>Iniciar Sesión</value></data>
+  <data name="Register"><value>Registrarse</value></data>
+  <data name="Logout"><value>Cerrar Sesión</value></data>
+  <data name="Admin"><value>Administrador</value></data>
+  <data name="Language"><value>Idioma</value></data>
+
+  <data name="Dashboard"><value>Panel</value></data>
+  <data name="Categories"><value>Categorías</value></data>
+  <data name="Orders"><value>Pedidos</value></data>
+  <data name="Users"><value>Usuarios</value></data>
+
+  <data name="WelcomeTo"><value>Bienvenido a</value></data>
+  <data name="HeroSubtitle"><value>Descubre los últimos gadgets tecnológicos a precios inmejorables. Desde laptops hasta relojes inteligentes, tenemos todo lo que necesitas.</value></data>
+  <data name="ShopNow"><value>Comprar Ahora</value></data>
+  <data name="LearnMore"><value>Saber Más</value></data>
+  <data name="FastDelivery"><value>Entrega Rápida</value></data>
+  <data name="FastDeliveryDesc"><value>Recibe tu pedido en 2-3 días hábiles</value></data>
+  <data name="SecurePayment"><value>Pago Seguro</value></data>
+  <data name="SecurePaymentDesc"><value>Métodos de pago 100% seguros</value></data>
+  <data name="EasyReturns"><value>Devoluciones Fáciles</value></data>
+  <data name="EasyReturnsDesc"><value>Política de devolución de 30 días</value></data>
+  <data name="Support247"><value>Soporte 24/7</value></data>
+  <data name="Support247Desc"><value>Estamos aquí cuando nos necesites</value></data>
+  <data name="ShopByCategory"><value>Comprar por Categoría</value></data>
+  <data name="FeaturedProducts"><value>Productos Destacados</value></data>
+  <data name="ViewAll"><value>Ver Todo</value></data>
+
+  <data name="Search"><value>Buscar</value></data>
+  <data name="SearchPlaceholder"><value>Buscar productos...</value></data>
+  <data name="Filters"><value>Filtros</value></data>
+  <data name="AllProducts"><value>Todos los Productos</value></data>
+  <data name="SortBy"><value>Ordenar Por</value></data>
+  <data name="Newest"><value>Más Nuevos</value></data>
+  <data name="PriceLowToHigh"><value>Precio: Bajo a Alto</value></data>
+  <data name="PriceHighToLow"><value>Precio: Alto a Bajo</value></data>
+  <data name="NameAZ"><value>Nombre (A-Z)</value></data>
+  <data name="OurProducts"><value>Nuestros Productos</value></data>
+  <data name="ProductsCount"><value>productos</value></data>
+  <data name="NoProductsFound"><value>No se encontraron productos</value></data>
+  <data name="TryAdjustingFilters"><value>Intenta ajustar los filtros</value></data>
+  <data name="OutOfStock"><value>Agotado</value></data>
+  <data name="LowStock"><value>Stock Bajo</value></data>
+  <data name="Details"><value>Detalles</value></data>
+  <data name="View"><value>Ver</value></data>
+  <data name="InStock"><value>En Stock</value></data>
+  <data name="Available"><value>disponibles</value></data>
+  <data name="OnlyLeft"><value>¡Solo quedan {0}!</value></data>
+  <data name="Description"><value>Descripción</value></data>
+  <data name="Quantity"><value>Cantidad</value></data>
+  <data name="AddToCart"><value>Añadir al Carrito</value></data>
+  <data name="LoginToBuy"><value>Iniciar Sesión para Comprar</value></data>
+  <data name="CurrentlyUnavailable"><value>Actualmente No Disponible</value></data>
+
+  <data name="ShoppingCart"><value>Carrito de Compras</value></data>
+  <data name="YourCartIsEmpty"><value>Tu carrito está vacío</value></data>
+  <data name="CartEmptyDesc"><value>Parece que aún no has añadido nada.</value></data>
+  <data name="StartShopping"><value>Empezar a Comprar</value></data>
+  <data name="Product"><value>Producto</value></data>
+  <data name="Price"><value>Precio</value></data>
+  <data name="Subtotal"><value>Subtotal</value></data>
+  <data name="ContinueShopping"><value>Continuar Comprando</value></data>
+  <data name="OrderSummary"><value>Resumen del Pedido</value></data>
+  <data name="Shipping"><value>Envío</value></data>
+  <data name="Free"><value>GRATIS</value></data>
+  <data name="Total"><value>Total</value></data>
+  <data name="ProceedToCheckout"><value>Proceder al Pago</value></data>
+
+  <data name="Checkout"><value>Pagar</value></data>
+  <data name="ShippingInformation"><value>Información de Envío</value></data>
+  <data name="FullName"><value>Nombre Completo</value></data>
+  <data name="ShippingAddress"><value>Dirección de Envío</value></data>
+  <data name="PhoneNumber"><value>Número de Teléfono</value></data>
+  <data name="OrderNotes"><value>Notas del Pedido (Opcional)</value></data>
+  <data name="PaymentMethod"><value>Método de Pago</value></data>
+  <data name="CashOnDelivery"><value>Contra Reembolso</value></data>
+  <data name="CashOnDeliveryDesc"><value>Paga cuando recibas tu pedido</value></data>
+  <data name="CreditCard"><value>Tarjeta de Crédito</value></data>
+  <data name="CreditCardDesc"><value>Solo demo - sin cargos reales</value></data>
+  <data name="PlaceOrder"><value>Realizar Pedido</value></data>
+  <data name="ThankYouForOrder"><value>¡Gracias por tu Pedido!</value></data>
+  <data name="OrderPlacedSuccessfully"><value>Tu pedido ha sido realizado con éxito.</value></data>
+  <data name="OrderNumber"><value>Número de Pedido</value></data>
+
+  <data name="ViewMyOrders"><value>Ver Mis Pedidos</value></data>
+  <data name="NoOrdersYet"><value>Aún no hay pedidos</value></data>
+  <data name="OrderHash"><value>Pedido #</value></data>
+  <data name="Date"><value>Fecha</value></data>
+  <data name="Items"><value>Artículos</value></data>
+  <data name="Status"><value>Estado</value></data>
+  <data name="Pending"><value>Pendiente</value></data>
+  <data name="Processing"><value>Procesando</value></data>
+  <data name="Shipped"><value>Enviado</value></data>
+  <data name="Delivered"><value>Entregado</value></data>
+  <data name="Cancelled"><value>Cancelado</value></data>
+  <data name="CancelOrder"><value>Cancelar Pedido</value></data>
+
+  <data name="FooterTagline"><value>Tu tienda única para todo lo tecnológico. Productos de calidad a precios competitivos.</value></data>
+  <data name="QuickLinks"><value>Enlaces Rápidos</value></data>
+  <data name="Contact"><value>Contacto</value></data>
+  <data name="Privacy"><value>Privacidad</value></data>
+  <data name="AllRightsReserved"><value>Todos los derechos reservados.</value></data>
+</root>

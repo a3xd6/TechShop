@@ -1,0 +1,54 @@
+@model TechShop.Models.Product
+@{
+    ViewData["Title"] = T["DeleteProductTitle"];
+}
+
+<div class="container my-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0"><i class="fas fa-exclamation-triangle"></i> @T["ConfirmDeleteProduct"]</h4>
+        </div>
+        <div class="card-body">
+            <p class="lead">@T["ConfirmDeleteText"]</p>
+
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl" class="rounded shadow-sm" style="max-width: 100%; max-height: 200px;" />
+                    }
+                    else
+                    {
+                        <div class="rounded bg-light py-5"><i class="fas fa-image fa-4x text-muted"></i></div>
+                    }
+                </div>
+                <div class="col-md-8">
+                    <h3>@Model.Name</h3>
+                    <p class="text-muted">@Model.Description</p>
+
+                    <table class="table table-sm">
+                        <tr><th>@T["Categories"]:</th><td>@Model.Category?.GetLocalizedName()</td></tr>
+                        <tr><th>@T["Price"]:</th><td>@Currency.FormatPrice(Model.Price)</td></tr>
+                        <tr><th>@T["StockLabel"]:</th><td>@Model.StockQuantity</td></tr>
+                        <tr><th>@T["Status"]:</th><td>@(Model.IsActive ? T["ActiveLabel"] : T["InactiveLabel"])</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="alert alert-warning mt-3">
+                <i class="fas fa-info-circle"></i>
+                <strong>@T["Note"]:</strong> @T["ProductDeleteNote"]
+            </div>
+
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-light">@T["Cancel"]</a>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> @T["YesDelete"]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

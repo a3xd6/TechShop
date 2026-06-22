@@ -1,0 +1,50 @@
+═══════════════════════════════════════════════════════════
+   TechShop - Quick Setup Guide / دليل التشغيل السريع
+═══════════════════════════════════════════════════════════
+
+🇬🇧 ENGLISH:
+1. Open TechShop.csproj in Visual Studio 2026
+2. Wait for NuGet packages to restore
+3. Open Package Manager Console:
+   Tools > NuGet Package Manager > Package Manager Console
+4. Run THESE TWO COMMANDS (one at a time):
+
+      Add-Migration InitialCreate
+      Update-Database
+
+5. Press F5 to run
+6. Login as Admin:
+   Email:    admin@techshop.com
+   Password: Admin@123
+
+═══════════════════════════════════════════════════════════
+
+🇸🇦 العربية:
+1. افتح ملف TechShop.csproj في Visual Studio 2026
+2. انتظر استعادة حزم NuGet (1-3 دقائق)
+3. افتح Package Manager Console:
+   Tools > NuGet Package Manager > Package Manager Console
+4. شغّل هذين الأمرين (واحد تلو الآخر):
+
+      Add-Migration InitialCreate
+      Update-Database
+
+5. اضغط F5 للتشغيل
+6. سجّل دخول كأدمن:
+   Email:    admin@techshop.com
+   Password: Admin@123
+
+═══════════════════════════════════════════════════════════
+
+⚠️ IMPORTANT / مهم:
+If connection to SQL fails, edit appsettings.json:
+لو فشل الاتصال بـ SQL، عدّل ملف appsettings.json:
+
+   "Server=localhost;..."           ← Default
+   "Server=.\SQLEXPRESS;..."        ← For SQL Express
+   "Server=(localdb)\MSSQLLocalDB;..."  ← For LocalDB
+
+═══════════════════════════════════════════════════════════
+For detailed instructions, see README.md
+للتعليمات المفصلة، راجع ملف README.md
+═══════════════════════════════════════════════════════════

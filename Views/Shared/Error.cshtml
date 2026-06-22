@@ -1,0 +1,22 @@
+@model TechShop.Controllers.ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="container my-5">
+    <div class="text-center">
+        <h1 class="display-1 text-danger"><i class="fas fa-exclamation-triangle"></i></h1>
+        <h2>An error occurred while processing your request.</h2>
+
+        @if (Model.ShowRequestId)
+        {
+            <p class="text-muted">
+                <strong>Request ID:</strong> <code>@Model.RequestId</code>
+            </p>
+        }
+
+        <a class="btn btn-primary mt-3" asp-controller="Home" asp-action="Index">
+            <i class="fas fa-home"></i> Go to Home
+        </a>
+    </div>
+</div>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+
+  <!-- Navigation -->
+  <data name="Home"><value>Home</value></data>
+  <data name="Products"><value>Products</value></data>
+  <data name="About"><value>About</value></data>
+  <data name="Cart"><value>Cart</value></data>
+  <data name="MyOrders"><value>My Orders</value></data>
+  <data name="MyProfile"><value>My Profile</value></data>
+  <data name="Login"><value>Login</value></data>
+  <data name="Register"><value>Register</value></data>
+  <data name="Logout"><value>Logout</value></data>
+  <data name="Admin"><value>Admin</value></data>
+  <data name="Language"><value>Language</value></data>
+
+  <!-- Admin menu -->
+  <data name="Dashboard"><value>Dashboard</value></data>
+  <data name="Categories"><value>Categories</value></data>
+  <data name="Orders"><value>Orders</value></data>
+  <data name="Users"><value>Users</value></data>
+
+  <!-- Home page -->
+  <data name="WelcomeTo"><value>Welcome to</value></data>
+  <data name="HeroSubtitle"><value>Discover the latest tech gadgets at unbeatable prices. From laptops to smartwatches, we have everything you need.</value></data>
+  <data name="ShopNow"><value>Shop Now</value></data>
+  <data name="LearnMore"><value>Learn More</value></data>
+  <data name="FastDelivery"><value>Fast Delivery</value></data>
+  <data name="FastDeliveryDesc"><value>Get your order in 2-3 business days</value></data>
+  <data name="SecurePayment"><value>Secure Payment</value></data>
+  <data name="SecurePaymentDesc"><value>100% secure payment methods</value></data>
+  <data name="EasyReturns"><value>Easy Returns</value></data>
+  <data name="EasyReturnsDesc"><value>30-day easy return policy</value></data>
+  <data name="Support247"><value>24/7 Support</value></data>
+  <data name="Support247Desc"><value>We're here whenever you need us</value></data>
+  <data name="ShopByCategory"><value>Shop by Category</value></data>
+  <data name="FeaturedProducts"><value>Featured Products</value></data>
+  <data name="ViewAll"><value>View All</value></data>
+
+  <!-- Product page -->
+  <data name="Search"><value>Search</value></data>
+  <data name="SearchPlaceholder"><value>Search products...</value></data>
+  <data name="Filters"><value>Filters</value></data>
+  <data name="AllProducts"><value>All Products</value></data>
+  <data name="SortBy"><value>Sort By</value></data>
+  <data name="Newest"><value>Newest</value></data>
+  <data name="PriceLowToHigh"><value>Price: Low to High</value></data>
+  <data name="PriceHighToLow"><value>Price: High to Low</value></data>
+  <data name="NameAZ"><value>Name (A-Z)</value></data>
+  <data name="OurProducts"><value>Our Products</value></data>
+  <data name="ProductsCount"><value>products</value></data>
+  <data name="NoProductsFound"><value>No products found</value></data>
+  <data name="TryAdjustingFilters"><value>Try adjusting your filters</value></data>
+  <data name="OutOfStock"><value>Out of Stock</value></data>
+  <data name="LowStock"><value>Low Stock</value></data>
+  <data name="Details"><value>Details</value></data>
+  <data name="View"><value>View</value></data>
+  <data name="InStock"><value>In Stock</value></data>
+  <data name="Available"><value>available</value></data>
+  <data name="OnlyLeft"><value>Only {0} left!</value></data>
+  <data name="Description"><value>Description</value></data>
+  <data name="Quantity"><value>Quantity</value></data>
+  <data name="AddToCart"><value>Add to Cart</value></data>
+  <data name="LoginToBuy"><value>Login to Buy</value></data>
+  <data name="CurrentlyUnavailable"><value>Currently Unavailable</value></data>
+
+  <!-- Cart -->
+  <data name="ShoppingCart"><value>Shopping Cart</value></data>
+  <data name="YourCartIsEmpty"><value>Your cart is empty</value></data>
+  <data name="CartEmptyDesc"><value>Looks like you haven't added anything yet.</value></data>
+  <data name="StartShopping"><value>Start Shopping</value></data>
+  <data name="Product"><value>Product</value></data>
+  <data name="Price"><value>Price</value></data>
+  <data name="Subtotal"><value>Subtotal</value></data>
+  <data name="ContinueShopping"><value>Continue Shopping</value></data>
+  <data name="OrderSummary"><value>Order Summary</value></data>
+  <data name="Shipping"><value>Shipping</value></data>
+  <data name="Free"><value>FREE</value></data>
+  <data name="Total"><value>Total</value></data>
+  <data name="ProceedToCheckout"><value>Proceed to Checkout</value></data>
+
+  <!-- Checkout -->
+  <data name="Checkout"><value>Checkout</value></data>
+  <data name="ShippingInformation"><value>Shipping Information</value></data>
+  <data name="FullName"><value>Full Name</value></data>
+  <data name="ShippingAddress"><value>Shipping Address</value></data>
+  <data name="PhoneNumber"><value>Phone Number</value></data>
+  <data name="OrderNotes"><value>Order Notes (Optional)</value></data>
+  <data name="PaymentMethod"><value>Payment Method</value></data>
+  <data name="CashOnDelivery"><value>Cash on Delivery</value></data>
+  <data name="CashOnDeliveryDesc"><value>Pay when you receive your order</value></data>
+  <data name="CreditCard"><value>Credit Card</value></data>
+  <data name="CreditCardDesc"><value>Demo only - no real charge</value></data>
+  <data name="PlaceOrder"><value>Place Order</value></data>
+  <data name="ThankYouForOrder"><value>Thank You for Your Order!</value></data>
+  <data name="OrderPlacedSuccessfully"><value>Your order has been placed successfully.</value></data>
+  <data name="OrderNumber"><value>Order Number</value></data>
+
+  <!-- Orders -->
+  <data name="ViewMyOrders"><value>View My Orders</value></data>
+  <data name="NoOrdersYet"><value>No orders yet</value></data>
+  <data name="OrderHash"><value>Order #</value></data>
+  <data name="Date"><value>Date</value></data>
+  <data name="Items"><value>Items</value></data>
+  <data name="Status"><value>Status</value></data>
+  <data name="Pending"><value>Pending</value></data>
+  <data name="Processing"><value>Processing</value></data>
+  <data name="Shipped"><value>Shipped</value></data>
+  <data name="Delivered"><value>Delivered</value></data>
+  <data name="Cancelled"><value>Cancelled</value></data>
+  <data name="CancelOrder"><value>Cancel Order</value></data>
+
+  <!-- Footer -->
+  <data name="FooterTagline"><value>Your one-stop shop for all things tech. Quality products at competitive prices.</value></data>
+  <data name="QuickLinks"><value>Quick Links</value></data>
+  <data name="Contact"><value>Contact</value></data>
+  <data name="Privacy"><value>Privacy</value></data>
+  <data name="AllRightsReserved"><value>All rights reserved.</value></data>
+</root>

@@ -1,0 +1,43 @@
+@model TechShop.Models.Category
+@{
+    ViewData["Title"] = T["DeleteCategoryTitle"];
+}
+
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="fas fa-exclamation-triangle"></i> @T["ConfirmDelete"]</h4>
+                </div>
+                <div class="card-body">
+                    <p class="lead">@T["ConfirmDeleteText"]</p>
+
+                    <table class="table">
+                        <tr><th width="150">@T["NameLabel"]:</th><td><strong>@Model.GetLocalizedName()</strong></td></tr>
+                        <tr><th>@T["Description"]:</th><td>@(Model.Description ?? "-")</td></tr>
+                        <tr><th>@T["Products"]:</th><td><span class="badge bg-info">@Model.Products.Count</span></td></tr>
+                    </table>
+
+                    @if (Model.Products.Any())
+                    {
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            @string.Format(T["CategoryHasProducts"], Model.Products.Count)
+                        </div>
+                    }
+
+                    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="d-flex justify-content-end gap-2">
+                            <a asp-action="Index" class="btn btn-light">@T["Cancel"]</a>
+                            <button type="submit" class="btn btn-danger" @(Model.Products.Any() ? "disabled" : "")>
+                                <i class="fas fa-trash"></i> @T["YesDelete"]
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

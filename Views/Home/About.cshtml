@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = T["About"];
+}
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-4 fw-bold">@T["AboutTitle"]</h1>
+
+            <div class="card shadow-sm border-0 p-4 mb-4">
+                <h3 class="text-primary"><i class="fas fa-store"></i> @T["OurStory"]</h3>
+                <p>@T["OurStoryText"]</p>
+            </div>
+
+            <div class="card shadow-sm border-0 p-4 mb-4">
+                <h3 class="text-primary"><i class="fas fa-bullseye"></i> @T["OurMission"]</h3>
+                <p>@T["OurMissionText"]</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 text-center mb-3">
+                    <i class="fas fa-award text-warning" style="font-size: 3rem;"></i>
+                    <h5 class="mt-2">@T["QualityProducts"]</h5>
+                    <p class="text-muted">@T["QualityProductsDesc"]</p>
+                </div>
+                <div class="col-md-4 text-center mb-3">
+                    <i class="fas fa-handshake text-warning" style="font-size: 3rem;"></i>
+                    <h5 class="mt-2">@T["TrustedService"]</h5>
+                    <p class="text-muted">@T["TrustedServiceDesc"]</p>
+                </div>
+                <div class="col-md-4 text-center mb-3">
+                    <i class="fas fa-globe text-warning" style="font-size: 3rem;"></i>
+                    <h5 class="mt-2">@T["WorldwideShipping"]</h5>
+                    <p class="text-muted">@T["WorldwideShippingDesc"]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

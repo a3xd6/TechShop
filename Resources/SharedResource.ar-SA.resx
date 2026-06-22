@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+
+  <data name="Home"><value>الرئيسية</value></data>
+  <data name="Products"><value>المنتجات</value></data>
+  <data name="About"><value>عن المتجر</value></data>
+  <data name="Cart"><value>السلة</value></data>
+  <data name="MyOrders"><value>طلباتي</value></data>
+  <data name="MyProfile"><value>ملفي الشخصي</value></data>
+  <data name="Login"><value>تسجيل الدخول</value></data>
+  <data name="Register"><value>إنشاء حساب</value></data>
+  <data name="Logout"><value>تسجيل الخروج</value></data>
+  <data name="Admin"><value>المسؤول</value></data>
+  <data name="Language"><value>اللغة</value></data>
+
+  <data name="Dashboard"><value>لوحة التحكم</value></data>
+  <data name="Categories"><value>الفئات</value></data>
+  <data name="Orders"><value>الطلبات</value></data>
+  <data name="Users"><value>المستخدمون</value></data>
+
+  <data name="WelcomeTo"><value>مرحبًا بكم في</value></data>
+  <data name="HeroSubtitle"><value>اكتشف أحدث الأجهزة التقنية بأسعار لا تُقاوم. من أجهزة اللابتوب إلى الساعات الذكية، لدينا كل ما تحتاجه.</value></data>
+  <data name="ShopNow"><value>تسوّق الآن</value></data>
+  <data name="LearnMore"><value>اعرف المزيد</value></data>
+  <data name="FastDelivery"><value>توصيل سريع</value></data>
+  <data name="FastDeliveryDesc"><value>احصل على طلبك خلال 2-3 أيام عمل</value></data>
+  <data name="SecurePayment"><value>دفع آمن</value></data>
+  <data name="SecurePaymentDesc"><value>طرق دفع آمنة 100%</value></data>
+  <data name="EasyReturns"><value>إرجاع سهل</value></data>
+  <data name="EasyReturnsDesc"><value>سياسة إرجاع لمدة 30 يومًا</value></data>
+  <data name="Support247"><value>دعم 24/7</value></data>
+  <data name="Support247Desc"><value>نحن هنا متى احتجتنا</value></data>
+  <data name="ShopByCategory"><value>تسوّق حسب الفئة</value></data>
+  <data name="FeaturedProducts"><value>منتجات مميزة</value></data>
+  <data name="ViewAll"><value>عرض الكل</value></data>
+
+  <data name="Search"><value>بحث</value></data>
+  <data name="SearchPlaceholder"><value>ابحث عن منتجات...</value></data>
+  <data name="Filters"><value>الفلاتر</value></data>
+  <data name="AllProducts"><value>جميع المنتجات</value></data>
+  <data name="SortBy"><value>ترتيب حسب</value></data>
+  <data name="Newest"><value>الأحدث</value></data>
+  <data name="PriceLowToHigh"><value>السعر: من الأقل للأعلى</value></data>
+  <data name="PriceHighToLow"><value>السعر: من الأعلى للأقل</value></data>
+  <data name="NameAZ"><value>الاسم (أ-ي)</value></data>
+  <data name="OurProducts"><value>منتجاتنا</value></data>
+  <data name="ProductsCount"><value>منتجات</value></data>
+  <data name="NoProductsFound"><value>لم يتم العثور على منتجات</value></data>
+  <data name="TryAdjustingFilters"><value>جرّب تعديل الفلاتر</value></data>
+  <data name="OutOfStock"><value>غير متوفر</value></data>
+  <data name="LowStock"><value>المخزون منخفض</value></data>
+  <data name="Details"><value>التفاصيل</value></data>
+  <data name="View"><value>عرض</value></data>
+  <data name="InStock"><value>متوفر</value></data>
+  <data name="Available"><value>متاح</value></data>
+  <data name="OnlyLeft"><value>يتبقى {0} فقط!</value></data>
+  <data name="Description"><value>الوصف</value></data>
+  <data name="Quantity"><value>الكمية</value></data>
+  <data name="AddToCart"><value>أضف إلى السلة</value></data>
+  <data name="LoginToBuy"><value>سجّل دخول للشراء</value></data>
+  <data name="CurrentlyUnavailable"><value>غير متاح حاليًا</value></data>
+
+  <data name="ShoppingCart"><value>سلة التسوق</value></data>
+  <data name="YourCartIsEmpty"><value>سلتك فارغة</value></data>
+  <data name="CartEmptyDesc"><value>يبدو أنك لم تُضِف أي شيء بعد.</value></data>
+  <data name="StartShopping"><value>ابدأ التسوق</value></data>
+  <data name="Product"><value>المنتج</value></data>
+  <data name="Price"><value>السعر</value></data>
+  <data name="Subtotal"><value>المجموع الفرعي</value></data>
+  <data name="ContinueShopping"><value>متابعة التسوق</value></data>
+  <data name="OrderSummary"><value>ملخص الطلب</value></data>
+  <data name="Shipping"><value>الشحن</value></data>
+  <data name="Free"><value>مجاني</value></data>
+  <data name="Total"><value>الإجمالي</value></data>
+  <data name="ProceedToCheckout"><value>المتابعة للدفع</value></data>
+
+  <data name="Checkout"><value>الدفع</value></data>
+  <data name="ShippingInformation"><value>معلومات الشحن</value></data>
+  <data name="FullName"><value>الاسم الكامل</value></data>
+  <data name="ShippingAddress"><value>عنوان الشحن</value></data>
+  <data name="PhoneNumber"><value>رقم الهاتف</value></data>
+  <data name="OrderNotes"><value>ملاحظات الطلب (اختياري)</value></data>
+  <data name="PaymentMethod"><value>طريقة الدفع</value></data>
+  <data name="CashOnDelivery"><value>الدفع عند الاستلام</value></data>
+  <data name="CashOnDeliveryDesc"><value>ادفع عندما تستلم طلبك</value></data>
+  <data name="CreditCard"><value>بطاقة ائتمان</value></data>
+  <data name="CreditCardDesc"><value>عرض توضيحي فقط - لن يتم خصم أي مبلغ</value></data>
+  <data name="PlaceOrder"><value>تأكيد الطلب</value></data>
+  <data name="ThankYouForOrder"><value>شكرًا على طلبك!</value></data>
+  <data name="OrderPlacedSuccessfully"><value>تم تقديم طلبك بنجاح.</value></data>
+  <data name="OrderNumber"><value>رقم الطلب</value></data>
+
+  <data name="ViewMyOrders"><value>عرض طلباتي</value></data>
+  <data name="NoOrdersYet"><value>لا توجد طلبات بعد</value></data>
+  <data name="OrderHash"><value>طلب رقم #</value></data>
+  <data name="Date"><value>التاريخ</value></data>
+  <data name="Items"><value>العناصر</value></data>
+  <data name="Status"><value>الحالة</value></data>
+  <data name="Pending"><value>قيد الانتظار</value></data>
+  <data name="Processing"><value>قيد المعالجة</value></data>
+  <data name="Shipped"><value>تم الشحن</value></data>
+  <data name="Delivered"><value>تم التسليم</value></data>
+  <data name="Cancelled"><value>ملغي</value></data>
+  <data name="CancelOrder"><value>إلغاء الطلب</value></data>
+
+  <data name="FooterTagline"><value>متجرك الموحد لجميع الأمور التقنية. منتجات عالية الجودة بأسعار تنافسية.</value></data>
+  <data name="QuickLinks"><value>روابط سريعة</value></data>
+  <data name="Contact"><value>اتصل بنا</value></data>
+  <data name="Privacy"><value>الخصوصية</value></data>
+  <data name="AllRightsReserved"><value>جميع الحقوق محفوظة.</value></data>
+</root>

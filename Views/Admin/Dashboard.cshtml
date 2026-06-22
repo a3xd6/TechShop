@@ -1,0 +1,193 @@
+@model TechShop.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = T["AdminDashboard"];
+}
+
+<div class="container-fluid my-4">
+    <h1 class="fw-bold mb-4"><i class="fas fa-tachometer-alt"></i> @T["AdminDashboard"]</h1>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-6 col-xl-3 mb-3">
+            <div class="card shadow-sm border-0 border-start border-primary border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <small class="text-muted text-uppercase">@T["TotalProductsLabel"]</small>
+                            <h3 class="fw-bold">@Model.TotalProducts</h3>
+                        </div>
+                        <i class="fas fa-box text-primary" style="font-size: 2.5rem; opacity: 0.4;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3 mb-3">
+            <div class="card shadow-sm border-0 border-start border-warning border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <small class="text-muted text-uppercase">@T["PendingOrdersLabel"]</small>
+                            <h3 class="fw-bold">@Model.PendingOrders</h3>
+                        </div>
+                        <i class="fas fa-clock text-warning" style="font-size: 2.5rem; opacity: 0.4;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3 mb-3">
+            <div class="card shadow-sm border-0 border-start border-success border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <small class="text-muted text-uppercase">@T["TotalRevenueLabel"]</small>
+                            <h3 class="fw-bold">@Currency.FormatPrice(Model.TotalRevenue)</h3>
+                        </div>
+                        <i class="fas fa-dollar-sign text-success" style="font-size: 2.5rem; opacity: 0.4;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3 mb-3">
+            <div class="card shadow-sm border-0 border-start border-info border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <small class="text-muted text-uppercase">@T["TotalUsersLabel"]</small>
+                            <h3 class="fw-bold">@Model.TotalUsers</h3>
+                        </div>
+                        <i class="fas fa-users text-info" style="font-size: 2.5rem; opacity: 0.4;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Recent Orders -->
+        <div class="col-lg-7 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-receipt"></i> @T["RecentOrders"]</h5>
+                    <a asp-controller="OrderManagement" asp-action="Index" class="btn btn-sm btn-outline-primary">@T["ViewAll"]</a>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th>@T["OrderHash"]</th>
+                                <th>@T["CustomerLabel"]</th>
+                                <th>@T["Total"]</th>
+                                <th>@T["Status"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var o in Model.RecentOrders)
+                            {
+                                <tr>
+                                    <td><strong>#@o.Id.ToString("D6")</strong></td>
+                                    <td>@o.User?.FullName</td>
+                                    <td>@Currency.FormatPrice(o.TotalAmount)</td>
+                                    <td>
+                                        @{
+                                            var badgeCls = o.Status switch
+                                            {
+                                                TechShop.Models.OrderStatus.Pending    => "bg-warning text-dark",
+                                                TechShop.Models.OrderStatus.Processing => "bg-info text-white",
+                                                TechShop.Models.OrderStatus.Shipped    => "bg-primary",
+                                                TechShop.Models.OrderStatus.Delivered  => "bg-success",
+                                                TechShop.Models.OrderStatus.Cancelled  => "bg-danger",
+                                                _ => "bg-secondary"
+                                            };
+                                            var statusLabel = o.Status switch
+                                            {
+                                                TechShop.Models.OrderStatus.Pending    => T["Pending"],
+                                                TechShop.Models.OrderStatus.Processing => T["Processing"],
+                                                TechShop.Models.OrderStatus.Shipped    => T["Shipped"],
+                                                TechShop.Models.OrderStatus.Delivered  => T["Delivered"],
+                                                TechShop.Models.OrderStatus.Cancelled  => T["Cancelled"],
+                                                _ => o.Status.ToString()
+                                            };
+                                        }
+                                        <span class="badge @badgeCls">@statusLabel</span>
+                                    </td>
+                                </tr>
+                            }
+                            @if (!Model.RecentOrders.Any())
+                            {
+                                <tr><td colspan="4" class="text-center text-muted py-3">@T["NoOrdersYet"]</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Low Stock -->
+        <div class="col-lg-5 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0 text-danger"><i class="fas fa-exclamation-triangle"></i> @T["LowStockProducts"]</h5>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th>@T["Product"]</th>
+                                <th>@T["InStock"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var p in Model.LowStockProducts)
+                            {
+                                <tr>
+                                    <td>@p.Name<br/><small class="text-muted">@p.Category?.Name</small></td>
+                                    <td><span class="badge bg-danger">@p.StockQuantity</span></td>
+                                </tr>
+                            }
+                            @if (!Model.LowStockProducts.Any())
+                            {
+                                <tr><td colspan="2" class="text-center text-success py-3"><i class="fas fa-check"></i> @T["AllProductsStocked"]</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <a asp-controller="ProductManagement" asp-action="Create" class="card shadow-sm border-0 text-decoration-none h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-plus-circle text-primary" style="font-size: 3rem;"></i>
+                    <h6 class="mt-2 text-dark">@T["AddProduct"]</h6>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a asp-controller="CategoryManagement" asp-action="Create" class="card shadow-sm border-0 text-decoration-none h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-tags text-warning" style="font-size: 3rem;"></i>
+                    <h6 class="mt-2 text-dark">@T["AddCategory"]</h6>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a asp-controller="OrderManagement" asp-action="Index" class="card shadow-sm border-0 text-decoration-none h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-receipt text-success" style="font-size: 3rem;"></i>
+                    <h6 class="mt-2 text-dark">@T["ManageOrders"]</h6>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a asp-controller="UserManagement" asp-action="Index" class="card shadow-sm border-0 text-decoration-none h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-users-cog text-info" style="font-size: 3rem;"></i>
+                    <h6 class="mt-2 text-dark">@T["ManageUsers"]</h6>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

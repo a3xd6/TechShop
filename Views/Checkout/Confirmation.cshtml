@@ -1,0 +1,97 @@
+@model TechShop.Models.Order
+@{
+    ViewData["Title"] = T["OrderNumber"];
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <div style="width: 80px; height: 80px; background: #d4edda; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-check text-success" style="font-size: 3rem;"></i>
+                        </div>
+                    </div>
+                    <h1 class="fw-bold mb-3">@T["ThankYouForOrder"]</h1>
+                    <p class="lead text-muted">@T["OrderPlacedSuccessfully"]</p>
+                    <p>
+                        <span class="text-muted">@T["OrderNumber"]:</span>
+                        <strong>#@Model.Id.ToString("D6")</strong>
+                    </p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mt-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">@T["OrderSummary"]</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>@T["Date"]:</strong>
+                            @Model.OrderDate.ToLocalTime().ToString("D")
+                        </div>
+                        <div class="col-md-6">
+                            <strong>@T["Status"]:</strong>
+                            <span class="badge bg-warning text-dark">@T["Pending"]</span>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>@T["PaymentMethod"]:</strong>
+                            @(Model.PaymentMethod == TechShop.Models.PaymentMethod.CashOnDelivery ? T["CashOnDelivery"] : T["CreditCard"])
+                        </div>
+                        <div class="col-md-6">
+                            <strong>@T["PhoneNumber"]:</strong> @Model.PhoneNumber
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <strong>@T["ShippingAddress"]:</strong><br />
+                        @Model.ShippingAddress
+                    </div>
+
+                    <hr />
+
+                    <h6>@T["Items"]:</h6>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>@T["Product"]</th>
+                                <th>@T["Quantity"]</th>
+                                <th>@T["Price"]</th>
+                                <th class="text-end">@T["Subtotal"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.OrderItems)
+                            {
+                                <tr>
+                                    <td>@item.Product?.Name</td>
+                                    <td>@item.Quantity</td>
+                                    <td>@Currency.FormatPrice(item.UnitPrice)</td>
+                                    <td class="text-end">@Currency.FormatPrice(item.Quantity * item.UnitPrice)</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="3" class="text-end">@T["Total"]:</th>
+                                <th class="text-end text-primary fs-5">@Currency.FormatPrice(Model.TotalAmount)</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a asp-controller="Orders" asp-action="Index" class="btn btn-primary">
+                    <i class="fas fa-list-alt"></i> @T["ViewMyOrders"]
+                </a>
+                <a asp-controller="Products" asp-action="Index" class="btn btn-outline-primary ms-2">
+                    <i class="fas fa-shopping-bag"></i> @T["ContinueShopping"]
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

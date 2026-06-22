@@ -1,0 +1,65 @@
+@model TechShop.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = T["Login"];
+}
+
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-sign-in-alt text-primary" style="font-size: 3rem;"></i>
+                        <h2 class="fw-bold mt-2">@T["WelcomeBack"]</h2>
+                        <p class="text-muted">@T["LoginSubtitle"]</p>
+                    </div>
+
+                    <form method="post" asp-action="Login">
+                        <input type="hidden" asp-for="ReturnUrl" />
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" style="display: @(ViewData.ModelState.IsValid ? "none" : "block")"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input asp-for="Email" class="form-control" placeholder="name@example.com" dir="ltr" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input asp-for="Password" type="password" class="form-control" dir="ltr" />
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input asp-for="RememberMe" class="form-check-input" />
+                            <label asp-for="RememberMe" class="form-check-label">@T["RememberMe"]</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-sign-in-alt"></i> @T["Login"]
+                        </button>
+                    </form>
+
+                    <hr />
+                    <div class="text-center">
+                        <p class="mb-0">
+                            @T["DontHaveAccount"]
+                            <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl" class="text-primary fw-semibold">@T["RegisterHere"]</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

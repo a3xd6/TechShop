@@ -1,0 +1,169 @@
+@model IEnumerable<TechShop.Models.CartItem>
+@{
+    ViewData["Title"] = T["ShoppingCart"];
+    var total = (decimal)(ViewBag.Total ?? 0m);
+}
+
+<div class="container my-4">
+    <h1 class="fw-bold mb-4"><i class="fas fa-shopping-cart"></i> @T["ShoppingCart"]</h1>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-shopping-cart fa-5x text-muted mb-3"></i>
+            <h3 class="text-muted">@T["YourCartIsEmpty"]</h3>
+            <p class="text-muted">@T["CartEmptyDesc"]</p>
+            <a asp-controller="Products" asp-action="Index" class="btn btn-primary mt-3">
+                <i class="fas fa-shopping-bag"></i> @T["StartShopping"]
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-0">
+                        <table class="table align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th>@T["Product"]</th>
+                                    <th>@T["Price"]</th>
+                                    <th style="width: 180px;">@T["Quantity"]</th>
+                                    <th>@T["Subtotal"]</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartTableBody">
+                                @foreach (var item in Model)
+                                {
+                                    <tr id="cart-row-@item.Id" data-price-usd="@(item.Product?.Price ?? 0)">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                @if (!string.IsNullOrEmpty(item.Product?.ImageUrl))
+                                                {
+                                                    <img src="@item.Product.ImageUrl" alt="@item.Product?.Name" style="width: 60px; height: 60px; object-fit: cover;" class="rounded me-3" />
+                                                }
+                                                else
+                                                {
+                                                    <div class="rounded me-3 d-flex align-items-center justify-content-center bg-secondary-subtle" style="width: 60px; height: 60px;">
+                                                        <i class="fas fa-image text-secondary"></i>
+                                                    </div>
+                                                }
+                                                <div>
+                                                    <a asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId" class="text-decoration-none text-dark fw-semibold">
+                                                        @item.Product?.Name
+                                                    </a>
+                                                    <small class="d-block text-muted">@item.Product?.Category?.Name</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>@Currency.FormatPrice(item.Product?.Price ?? 0)</td>
+                                        <td>
+                                            <div class="input-group input-group-sm" style="width: 140px;">
+                                                <button class="btn btn-outline-secondary" type="button" onclick="updateQty(@item.Id, -1)"><i class="fas fa-minus"></i></button>
+                                                <input type="number" id="qty-@item.Id" class="form-control text-center" value="@item.Quantity" min="1" max="@(item.Product?.StockQuantity ?? 1)" onchange="setQty(@item.Id, this.value)" />
+                                                <button class="btn btn-outline-secondary" type="button" onclick="updateQty(@item.Id, 1)"><i class="fas fa-plus"></i></button>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span id="subtotal-@item.Id" class="fw-semibold text-primary">
+                                                @Currency.FormatPrice(item.Quantity * (item.Product?.Price ?? 0))
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-danger" onclick="removeFromCart(@item.Id)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <a asp-controller="Products" asp-action="Index" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left"></i> @T["ContinueShopping"]
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0 sticky-top" style="top: 80px;">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-receipt"></i> @T["OrderSummary"]</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>@T["Subtotal"]:</span>
+                            <span id="cart-subtotal">@Currency.FormatPrice(total)</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>@T["Shipping"]:</span>
+                            <span class="text-success">@T["Free"]</span>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong>@T["Total"]:</strong>
+                            <strong id="cart-total" class="text-primary fs-4">@Currency.FormatPrice(total)</strong>
+                        </div>
+                        <a asp-controller="Checkout" asp-action="Index" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-credit-card"></i> @T["ProceedToCheckout"]
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Html.AntiForgeryToken()
+    <script>
+        // Simplified: on quantity change/remove, just reload the page so server re-renders correct prices in current currency
+        function getToken() {
+            return document.querySelector('input[name="__RequestVerificationToken"]').value;
+        }
+
+        function updateQty(itemId, delta) {
+            const inp = document.getElementById('qty-' + itemId);
+            let q = parseInt(inp.value) || 1;
+            q += delta;
+            if (q < 1) q = 1;
+            const max = parseInt(inp.max);
+            if (q > max) q = max;
+            inp.value = q;
+            setQty(itemId, q);
+        }
+
+        function setQty(itemId, qty) {
+            qty = parseInt(qty);
+            if (isNaN(qty) || qty < 1) qty = 1;
+            const formData = new FormData();
+            formData.append('cartItemId', itemId);
+            formData.append('quantity', qty);
+            formData.append('__RequestVerificationToken', getToken());
+
+            fetch('/Cart/Update', { method: 'POST', body: formData })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) location.reload();
+                });
+        }
+
+        function removeFromCart(itemId) {
+            if (!confirm('@T["CancelOrder"]?')) return;
+            const formData = new FormData();
+            formData.append('cartItemId', itemId);
+            formData.append('__RequestVerificationToken', getToken());
+
+            fetch('/Cart/Remove', { method: 'POST', body: formData })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) location.reload();
+                });
+        }
+    </script>
+}

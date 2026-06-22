@@ -1,0 +1,99 @@
+@model IEnumerable<TechShop.Models.Product>
+@{
+    ViewData["Title"] = T["Products"];
+    var categories = ViewBag.Categories as List<TechShop.Models.Category> ?? new List<TechShop.Models.Category>();
+    var currentCategoryId = ViewBag.CurrentCategoryId as int?;
+    var currentSearch = ViewBag.CurrentSearch as string;
+    var currentSortBy = ViewBag.CurrentSortBy as string;
+}
+
+<div class="container my-4">
+    <div class="row">
+        <aside class="col-lg-3 mb-4">
+            <div class="card shadow-sm border-0 sticky-top" style="top: 80px;">
+                <div class="card-header bg-primary text-white">
+                    <i class="fas fa-filter"></i> @T["Filters"]
+                </div>
+                <div class="card-body">
+                    <h6>@T["Search"]</h6>
+                    <div class="input-group mb-3">
+                        <input type="text" id="searchInput" class="form-control" placeholder="@T["SearchPlaceholder"]" value="@currentSearch" />
+                        <button class="btn btn-primary" onclick="applyFilters()"><i class="fas fa-search"></i></button>
+                    </div>
+
+                    <h6>@T["Categories"]</h6>
+                    <div class="list-group mb-3">
+                        <a href="javascript:void(0)" onclick="filterByCategory(null)"
+                           class="list-group-item list-group-item-action @(currentCategoryId == null ? "active" : "")">
+                            @T["AllProducts"]
+                        </a>
+                        @foreach (var cat in categories)
+                        {
+                            <a href="javascript:void(0)" onclick="filterByCategory(@cat.Id)"
+                               class="list-group-item list-group-item-action @(currentCategoryId == cat.Id ? "active" : "")">
+                                @cat.GetLocalizedName()
+                            </a>
+                        }
+                    </div>
+
+                    <h6>@T["SortBy"]</h6>
+                    <select id="sortBy" class="form-select" onchange="applyFilters()">
+                        <option value="" selected="@(string.IsNullOrEmpty(currentSortBy))">@T["Newest"]</option>
+                        <option value="price_asc" selected="@(currentSortBy == "price_asc")">@T["PriceLowToHigh"]</option>
+                        <option value="price_desc" selected="@(currentSortBy == "price_desc")">@T["PriceHighToLow"]</option>
+                        <option value="name" selected="@(currentSortBy == "name")">@T["NameAZ"]</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+
+        <main class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold mb-0">@T["OurProducts"]</h2>
+                <span id="productCount" class="badge bg-secondary fs-6">@Model.Count() @T["ProductsCount"]</span>
+            </div>
+
+            <div id="productsContainer">
+                @await Html.PartialAsync("_ProductGrid", Model)
+            </div>
+        </main>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let currentCategoryId = @(currentCategoryId?.ToString() ?? "null");
+
+        function filterByCategory(catId) {
+            currentCategoryId = catId;
+            document.querySelectorAll('.list-group-item').forEach(el => el.classList.remove('active'));
+            event.target.classList.add('active');
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('searchInput').value;
+            const sortBy = document.getElementById('sortBy').value;
+
+            const params = new URLSearchParams();
+            if (search) params.append('search', search);
+            if (currentCategoryId) params.append('categoryId', currentCategoryId);
+            if (sortBy) params.append('sortBy', sortBy);
+
+            document.getElementById('productsContainer').innerHTML =
+                '<div class="text-center py-5"><div class="spinner-border text-primary"></div></div>';
+
+            fetch('/Products/Filter?' + params.toString())
+                .then(r => r.text())
+                .then(html => {
+                    document.getElementById('productsContainer').innerHTML = html;
+                    const cards = document.querySelectorAll('#productsContainer .product-card').length;
+                    document.getElementById('productCount').textContent = cards + ' @T["ProductsCount"]';
+                });
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') applyFilters();
+        });
+    </script>
+}

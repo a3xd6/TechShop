@@ -1,0 +1,247 @@
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@inject TechShop.Services.ICartService CartService
+@using System.Globalization
+@{
+    var isAdmin = SignInManager.IsSignedIn(User) && User.IsInRole("Admin");
+    var cartCount = 0;
+    if (SignInManager.IsSignedIn(User))
+    {
+        var uid = UserManager.GetUserId(User);
+        if (!string.IsNullOrEmpty(uid))
+            cartCount = await CartService.GetCartCountAsync(uid);
+    }
+
+    var currentCulture = CultureInfo.CurrentCulture.Name;
+    var isRtl = currentCulture == "ar-SA";
+    var langDir = isRtl ? "rtl" : "ltr";
+    var langCode = currentCulture.Split('-')[0];
+
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+
+    var languages = new[] {
+        new { Code = "en-US", Name = "English",  Flag = "🇺🇸" },
+        new { Code = "ar-SA", Name = "العربية",   Flag = "🇸🇦" },
+        new { Code = "es-ES", Name = "Español",  Flag = "🇪🇸" },
+        new { Code = "zh-CN", Name = "中文",      Flag = "🇨🇳" }
+    };
+    var currentLang = languages.FirstOrDefault(l => l.Code == currentCulture) ?? languages[0];
+
+    // Theme colors per culture
+    var theme = currentCulture switch
+    {
+        "ar-SA" => new { Primary = "#16a34a", PrimaryDark = "#15803d", PrimaryLight = "#22c55e", Accent = "#fbbf24" },  // Saudi green
+        "es-ES" => new { Primary = "#dc2626", PrimaryDark = "#991b1b", PrimaryLight = "#ef4444", Accent = "#fbbf24" },  // Spanish red + gold
+        "zh-CN" => new { Primary = "#dc2626", PrimaryDark = "#991b1b", PrimaryLight = "#ef4444", Accent = "#fde047" },  // Chinese red + yellow
+        _       => new { Primary = "#2563eb", PrimaryDark = "#1e3a8a", PrimaryLight = "#3b82f6", Accent = "#fbbf24" }   // US blue (default)
+    };
+}
+<!DOCTYPE html>
+<html lang="@langCode" dir="@langDir">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TechShop</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    @if (isRtl)
+    {
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" />
+    }
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        :root {
+            --theme-primary:       @theme.Primary;
+            --theme-primary-dark:  @theme.PrimaryDark;
+            --theme-primary-light: @theme.PrimaryLight;
+            --theme-accent:        @theme.Accent;
+        }
+    </style>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm" style="background: linear-gradient(135deg, @theme.PrimaryDark 0%, @theme.Primary 100%);">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                    <i class="fas fa-bolt text-warning"></i> TechShop
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <i class="fas fa-home"></i> @T["Home"]
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Products" asp-action="Index">
+                                <i class="fas fa-shopping-bag"></i> @T["Products"]
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="About">
+                                <i class="fas fa-info-circle"></i> @T["About"]
+                            </a>
+                        </li>
+                        @if (isAdmin)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-warning" href="#" data-bs-toggle="dropdown">
+                                    <i class="fas fa-user-shield"></i> @T["Admin"]
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="Dashboard"><i class="fas fa-tachometer-alt"></i> @T["Dashboard"]</a></li>
+                                    <li><a class="dropdown-item" asp-controller="ProductManagement" asp-action="Index"><i class="fas fa-box"></i> @T["Products"]</a></li>
+                                    <li><a class="dropdown-item" asp-controller="CategoryManagement" asp-action="Index"><i class="fas fa-tags"></i> @T["Categories"]</a></li>
+                                    <li><a class="dropdown-item" asp-controller="OrderManagement" asp-action="Index"><i class="fas fa-receipt"></i> @T["Orders"]</a></li>
+                                    <li><a class="dropdown-item" asp-controller="UserManagement" asp-action="Index"><i class="fas fa-users"></i> @T["Users"]</a></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav">
+                        @* Language Switcher *@
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                <i class="fas fa-globe"></i> @currentLang.Flag @currentLang.Name
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                @foreach (var lang in languages)
+                                {
+                                    <li>
+                                        <form asp-controller="Culture" asp-action="Set" method="post" class="d-inline">
+                                            <input type="hidden" name="culture" value="@lang.Code" />
+                                            <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                            <button type="submit" class="dropdown-item @(lang.Code == currentCulture ? "active" : "")">
+                                                @lang.Flag @lang.Name
+                                                @if (lang.Code == currentCulture)
+                                                {
+                                                    <i class="fas fa-check ms-2"></i>
+                                                }
+                                            </button>
+                                        </form>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link position-relative" asp-controller="Cart" asp-action="Index">
+                                    <i class="fas fa-shopping-cart fa-lg"></i>
+                                    <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                        @cartCount
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Orders" asp-action="Index">
+                                    <i class="fas fa-list-alt"></i> @T["MyOrders"]
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                    <i class="fas fa-user-circle"></i> @User.Identity?.Name
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile"><i class="fas fa-user-cog"></i> @T["MyProfile"]</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="dropdown-item text-danger">
+                                                <i class="fas fa-sign-out-alt"></i> @T["Logout"]
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Login">
+                                    <i class="fas fa-sign-in-alt"></i> @T["Login"]
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-warning ms-2 fw-semibold" asp-controller="Account" asp-action="Register">
+                                    <i class="fas fa-user-plus"></i> @T["Register"]
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="flex-fill">
+        @if (TempData["Success"] != null)
+        {
+            <div class="container mt-3">
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle"></i> @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="container mt-3">
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-triangle"></i> @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer class="footer mt-5 py-4 text-white" style="background: #1e293b;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5><i class="fas fa-bolt text-warning"></i> TechShop</h5>
+                    <p class="text-light-emphasis">@T["FooterTagline"]</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>@T["QuickLinks"]</h5>
+                    <ul class="list-unstyled">
+                        <li><a class="text-light text-decoration-none" asp-controller="Home" asp-action="Index">@T["Home"]</a></li>
+                        <li><a class="text-light text-decoration-none" asp-controller="Products" asp-action="Index">@T["Products"]</a></li>
+                        <li><a class="text-light text-decoration-none" asp-controller="Home" asp-action="About">@T["About"]</a></li>
+                        <li><a class="text-light text-decoration-none" asp-controller="Home" asp-action="Privacy">@T["Privacy"]</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>@T["Contact"]</h5>
+                    <p class="mb-1"><i class="fas fa-envelope"></i> support@techshop.com</p>
+                    <p class="mb-1"><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <div class="mt-2">
+                        <a href="#" class="text-light me-2"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-light me-2"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-light me-2"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary" />
+            <div class="text-center text-light-emphasis">
+                &copy; @DateTime.Now.Year TechShop. @T["AllRightsReserved"]
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

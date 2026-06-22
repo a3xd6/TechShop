@@ -1,0 +1,77 @@
+@model IEnumerable<TechShop.Models.Order>
+@{
+    ViewData["Title"] = T["MyOrders"];
+}
+
+<div class="container my-4">
+    <h1 class="fw-bold mb-4"><i class="fas fa-list-alt"></i> @T["MyOrders"]</h1>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-receipt fa-5x text-muted mb-3"></i>
+            <h3 class="text-muted">@T["NoOrdersYet"]</h3>
+            <a asp-controller="Products" asp-action="Index" class="btn btn-primary mt-3">
+                <i class="fas fa-shopping-bag"></i> @T["StartShopping"]
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
+                <table class="table align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>@T["OrderHash"]</th>
+                            <th>@T["Date"]</th>
+                            <th>@T["Items"]</th>
+                            <th>@T["Total"]</th>
+                            <th>@T["Status"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in Model)
+                        {
+                            <tr>
+                                <td><strong>#@order.Id.ToString("D6")</strong></td>
+                                <td>@order.OrderDate.ToLocalTime().ToString("d")</td>
+                                <td>@order.OrderItems.Sum(i => i.Quantity)</td>
+                                <td class="fw-semibold text-primary">@Currency.FormatPrice(order.TotalAmount)</td>
+                                <td>
+                                    @{
+                                        var badgeCls = order.Status switch
+                                        {
+                                            TechShop.Models.OrderStatus.Pending    => "bg-warning text-dark",
+                                            TechShop.Models.OrderStatus.Processing => "bg-info text-white",
+                                            TechShop.Models.OrderStatus.Shipped    => "bg-primary",
+                                            TechShop.Models.OrderStatus.Delivered  => "bg-success",
+                                            TechShop.Models.OrderStatus.Cancelled  => "bg-danger",
+                                            _ => "bg-secondary"
+                                        };
+                                        var statusLabel = order.Status switch
+                                        {
+                                            TechShop.Models.OrderStatus.Pending    => T["Pending"],
+                                            TechShop.Models.OrderStatus.Processing => T["Processing"],
+                                            TechShop.Models.OrderStatus.Shipped    => T["Shipped"],
+                                            TechShop.Models.OrderStatus.Delivered  => T["Delivered"],
+                                            TechShop.Models.OrderStatus.Cancelled  => T["Cancelled"],
+                                            _ => order.Status.ToString()
+                                        };
+                                    }
+                                    <span class="badge @badgeCls">@statusLabel</span>
+                                </td>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@order.Id" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-eye"></i> @T["View"]
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

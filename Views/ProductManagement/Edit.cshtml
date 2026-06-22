@@ -1,0 +1,134 @@
+@model TechShop.Models.ViewModels.ProductViewModel
+@{
+    ViewData["Title"] = T["EditProductTitle"];
+    var categories = ViewBag.Categories as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+}
+
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold"><i class="fas fa-edit"></i> @T["EditProductTitle"]</h1>
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="fas fa-arrow-left"></i> @T["Back"]</a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="ExistingImageUrl" />
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" style="display: @(ViewData.ModelState.IsValid ? "none" : "block")"></div>
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-semibold"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-semibold"></label>
+                            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Price" class="form-label fw-semibold">@T["PriceUSD"]</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input asp-for="Price" class="form-control" type="number" step="0.01" min="0.01" dir="ltr" />
+                                </div>
+                                <span asp-validation-for="Price" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="StockQuantity" class="form-label fw-semibold"></label>
+                                <input asp-for="StockQuantity" class="form-control" type="number" min="0" dir="ltr" />
+                                <span asp-validation-for="StockQuantity" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="CategoryId" class="form-label fw-semibold"></label>
+                                <select asp-for="CategoryId" asp-items="categories" class="form-select"></select>
+                                <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-check form-switch mb-3">
+                            <input asp-for="IsActive" class="form-check-input" />
+                            <label asp-for="IsActive" class="form-check-label fw-semibold"></label>
+                            <small class="d-block text-muted">@T["InactiveProductsNote"]</small>
+                        </div>
+
+                        <hr />
+                        <h6 class="text-muted mb-3"><i class="fas fa-language"></i> @T["OptionalTranslations"]</h6>
+                        <div class="mb-3">
+                            <label asp-for="Description_ar" class="form-label fw-semibold">@T["ArabicDescription"]</label>
+                            <textarea asp-for="Description_ar" class="form-control" rows="2" dir="rtl"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Description_es" class="form-label fw-semibold">@T["SpanishDescription"]</label>
+                            <textarea asp-for="Description_es" class="form-control" rows="2"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Description_zh" class="form-label fw-semibold">@T["ChineseDescription"]</label>
+                            <textarea asp-for="Description_zh" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">@T["CurrentImage"]</label>
+                            <div class="text-center mb-2">
+                                @if (!string.IsNullOrEmpty(Model.ExistingImageUrl))
+                                {
+                                    <img id="currentImg" src="@Model.ExistingImageUrl" style="max-width: 100%; max-height: 200px;" class="rounded shadow-sm" />
+                                }
+                                else
+                                {
+                                    <div id="currentImg" class="text-muted py-4 bg-light rounded">
+                                        <i class="fas fa-image fa-3x"></i>
+                                        <p class="mt-2 mb-0">@T["NoCurrentImage"]</p>
+                                    </div>
+                                }
+                            </div>
+
+                            <label asp-for="ImageFile" class="form-label fw-semibold">@T["UploadNewImage"]</label>
+                            <input asp-for="ImageFile" type="file" class="form-control" accept="image/*" onchange="previewImage(this)" />
+                            <small class="text-muted">@T["KeepCurrentImage"]</small>
+                            <span asp-validation-for="ImageFile" class="text-danger small d-block"></span>
+                        </div>
+
+                        <div class="text-center">
+                            <img id="imgPreview" src="" alt="Preview" style="max-width: 100%; max-height: 200px; display: none;" class="rounded shadow-sm border border-success border-2" />
+                        </div>
+                    </div>
+                </div>
+
+                <hr />
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-light">@T["Cancel"]</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> @T["SaveChanges"]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function previewImage(input) {
+            const preview = document.getElementById('imgPreview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}

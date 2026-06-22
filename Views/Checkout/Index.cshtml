@@ -1,0 +1,172 @@
+@model TechShop.Models.ViewModels.CheckoutViewModel
+@{
+    ViewData["Title"] = T["Checkout"];
+}
+
+<div class="container my-4">
+    <h1 class="fw-bold mb-4"><i class="fas fa-credit-card"></i> @T["Checkout"]</h1>
+
+    <form asp-action="Index" method="post" id="checkoutForm" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" style="display: @(ViewData.ModelState.IsValid ? "none" : "block")"></div>
+
+        <div class="row">
+            <div class="col-lg-7 mb-4">
+                <div class="card shadow-sm border-0 mb-3">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-truck"></i> @T["ShippingInformation"]</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label asp-for="FullName" class="form-label fw-semibold">@T["FullName"]</label>
+                            <input asp-for="FullName" class="form-control" />
+                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="ShippingAddress" class="form-label fw-semibold">@T["ShippingAddress"]</label>
+                            <textarea asp-for="ShippingAddress" class="form-control" rows="2"></textarea>
+                            <span asp-validation-for="ShippingAddress" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber" class="form-label fw-semibold">@T["PhoneNumber"]</label>
+                            <input asp-for="PhoneNumber" class="form-control" placeholder="+1 234 567 8900" dir="ltr" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Notes" class="form-label fw-semibold">@T["OrderNotes"]</label>
+                            <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-money-bill-wave"></i> @T["PaymentMethod"]</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="PaymentMethod" id="cod" value="0" checked onchange="togglePayment()" />
+                            <label class="form-check-label fw-semibold" for="cod">
+                                <i class="fas fa-money-bill"></i> @T["CashOnDelivery"]
+                            </label>
+                            <small class="d-block text-muted">@T["CashOnDeliveryDesc"]</small>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="radio" name="PaymentMethod" id="card" value="1" onchange="togglePayment()" />
+                            <label class="form-check-label fw-semibold" for="card">
+                                <i class="fas fa-credit-card"></i> @T["CreditCard"]
+                            </label>
+                            <small class="d-block text-muted">@T["CreditCardDesc"]</small>
+                        </div>
+
+                        <div id="cardFields" style="display: none;">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle"></i> @T["CreditCardDesc"]
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="CardNumber" class="form-label"></label>
+                                <input asp-for="CardNumber" class="form-control" placeholder="1234567890123456" maxlength="16" dir="ltr" />
+                                <span asp-validation-for="CardNumber" class="text-danger small"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="CardHolderName" class="form-label"></label>
+                                <input asp-for="CardHolderName" class="form-control" placeholder="JOHN DOE" />
+                                <span asp-validation-for="CardHolderName" class="text-danger small"></span>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="ExpiryDate" class="form-label"></label>
+                                    <input asp-for="ExpiryDate" class="form-control" placeholder="MM/YY" maxlength="5" dir="ltr" />
+                                    <span asp-validation-for="ExpiryDate" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="CVV" class="form-label"></label>
+                                    <input asp-for="CVV" class="form-control" placeholder="123" maxlength="4" dir="ltr" />
+                                    <span asp-validation-for="CVV" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card shadow-sm border-0 sticky-top" style="top: 80px;">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0"><i class="fas fa-receipt"></i> @T["OrderSummary"]</h5>
+                    </div>
+                    <div class="card-body">
+                        @foreach (var item in Model.CartItems)
+                        {
+                            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                <div class="flex-fill">
+                                    <div class="fw-semibold">@item.Product?.Name</div>
+                                    <small class="text-muted">@T["Quantity"]: @item.Quantity × @Currency.FormatPrice(item.Product?.Price ?? 0)</small>
+                                </div>
+                                <strong>@Currency.FormatPrice(item.Quantity * (item.Product?.Price ?? 0))</strong>
+                            </div>
+                        }
+
+                        <div class="d-flex justify-content-between mt-3">
+                            <span>@T["Subtotal"]:</span>
+                            <span>@Currency.FormatPrice(Model.TotalAmount)</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>@T["Shipping"]:</span>
+                            <span class="text-success">@T["Free"]</span>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between">
+                            <strong>@T["Total"]:</strong>
+                            <strong class="text-primary fs-4">@Currency.FormatPrice(Model.TotalAmount)</strong>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100 mt-3">
+                            <i class="fas fa-check-circle"></i> @T["PlaceOrder"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function togglePayment() {
+            const card = document.getElementById('card').checked;
+            document.getElementById('cardFields').style.display = card ? 'block' : 'none';
+        }
+
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            const cardSelected = document.getElementById('card').checked;
+            if (cardSelected) {
+                const fields = ['CardNumber', 'CardHolderName', 'ExpiryDate', 'CVV'];
+                let firstInvalid = null;
+                fields.forEach(name => {
+                    const el = document.querySelector('[name="' + name + '"]');
+                    if (el && !el.value.trim()) {
+                        el.classList.add('is-invalid');
+                        if (!firstInvalid) firstInvalid = el;
+                    } else if (el) {
+                        el.classList.remove('is-invalid');
+                    }
+                });
+                if (firstInvalid) {
+                    e.preventDefault();
+                    firstInvalid.focus();
+                }
+            }
+        });
+
+        const cn = document.querySelector('[name="CardNumber"]');
+        if (cn) cn.addEventListener('input', function() { this.value = this.value.replace(/[^\d]/g, '').slice(0, 16); });
+
+        const exp = document.querySelector('[name="ExpiryDate"]');
+        if (exp) exp.addEventListener('input', function() {
+            let v = this.value.replace(/[^\d]/g, '').slice(0, 4);
+            if (v.length >= 3) v = v.slice(0, 2) + '/' + v.slice(2);
+            this.value = v;
+        });
+    </script>
+}

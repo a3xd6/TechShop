@@ -1,0 +1,24 @@
+## .NET Core
+bin/
+obj/
+out/
+*.user
+*.suo
+.vs/
+.vscode/
+
+## Local config
+secrets.json
+
+## Build
+*.dll
+*.pdb
+*.exe
+
+## Logs
+*.log
+logs/
+
+## OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,86 @@
+@model List<(TechShop.Models.ApplicationUser user, IList<string> roles, int orderCount)>
+@inject UserManager<TechShop.Models.ApplicationUser> UserManager
+@{
+    ViewData["Title"] = T["ManageUsers"];
+    var currentUserId = UserManager.GetUserId(User);
+}
+
+<div class="container-fluid my-4">
+    <h1 class="fw-bold mb-4"><i class="fas fa-users"></i> @T["ManageUsers"]</h1>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <table class="table align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th>@T["FullName"]</th>
+                        <th>@T["EmailLabel"]</th>
+                        <th>@T["Phone"]</th>
+                        <th>@T["RolesLabel"]</th>
+                        <th>@T["Orders"]</th>
+                        <th>@T["JoinedLabel"]</th>
+                        <th>@T["ActionsLabel"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var (u, roles, orderCount) in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@u.FullName</strong>
+                                @if (u.Id == currentUserId)
+                                { <span class="badge bg-success ms-1">@T["YouLabel"]</span> }
+                            </td>
+                            <td dir="ltr">@u.Email</td>
+                            <td dir="ltr">@(u.PhoneNumber ?? "-")</td>
+                            <td>
+                                @foreach (var r in roles)
+                                {
+                                    var cls = r == "Admin" ? "bg-danger" : "bg-secondary";
+                                    <span class="badge @cls me-1">@r</span>
+                                }
+                            </td>
+                            <td><span class="badge bg-info">@orderCount</span></td>
+                            <td>@u.CreatedAt.ToString("d")</td>
+                            <td>
+                                @if (u.Id != currentUserId)
+                                {
+                                    <form asp-action="ToggleAdmin" asp-route-id="@u.Id" method="post" class="d-inline" onsubmit="return confirm('@T["ConfirmAreYouSure"]');">
+                                        @Html.AntiForgeryToken()
+                                        @if (roles.Contains("Admin"))
+                                        {
+                                            <button type="submit" class="btn btn-sm btn-outline-warning">
+                                                <i class="fas fa-user-minus"></i> @T["RevokeAdmin"]
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-sm btn-outline-success">
+                                                <i class="fas fa-user-shield"></i> @T["MakeAdmin"]
+                                            </button>
+                                        }
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">—</span>
+                                }
+
+                                @if (u.Id != currentUserId)
+                                {
+                                    <form asp-action="Delete" asp-route-id="@u.Id" method="post" class="d-inline"
+                                          onsubmit="return confirm('@T["ConfirmAreYouSure"]')">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger ms-1">
+                                            <i class="fas fa-trash"></i> @T["DeleteUser"]
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

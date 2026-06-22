@@ -1,0 +1,139 @@
+@model TechShop.Models.Order
+@{
+    ViewData["Title"] = $"{T["OrderHash"]}{Model.Id:D6}";
+}
+
+<div class="container my-4">
+    <a asp-action="Index" class="btn btn-link mb-3"><i class="fas fa-arrow-left"></i> @T["BackToOrders"]</a>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">@T["OrderHash"]@Model.Id.ToString("D6")</h1>
+        @{
+            var badgeCls = Model.Status switch
+            {
+                TechShop.Models.OrderStatus.Pending    => "bg-warning text-dark",
+                TechShop.Models.OrderStatus.Processing => "bg-info text-white",
+                TechShop.Models.OrderStatus.Shipped    => "bg-primary",
+                TechShop.Models.OrderStatus.Delivered  => "bg-success",
+                TechShop.Models.OrderStatus.Cancelled  => "bg-danger",
+                _ => "bg-secondary"
+            };
+            var statusLabel = Model.Status switch
+            {
+                TechShop.Models.OrderStatus.Pending    => T["Pending"],
+                TechShop.Models.OrderStatus.Processing => T["Processing"],
+                TechShop.Models.OrderStatus.Shipped    => T["Shipped"],
+                TechShop.Models.OrderStatus.Delivered  => T["Delivered"],
+                TechShop.Models.OrderStatus.Cancelled  => T["Cancelled"],
+                _ => Model.Status.ToString()
+            };
+        }
+        <span class="badge @badgeCls fs-5">@statusLabel</span>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 mb-3">
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-header bg-light"><h5 class="mb-0"><i class="fas fa-box"></i> @T["OrderItems"]</h5></div>
+                <div class="card-body p-0">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>@T["Product"]</th>
+                                <th>@T["Quantity"]</th>
+                                <th>@T["Price"]</th>
+                                <th class="text-end">@T["Subtotal"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.OrderItems)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            @if (!string.IsNullOrEmpty(item.Product?.ImageUrl))
+                                            {
+                                                <img src="@item.Product.ImageUrl" style="width:50px;height:50px;object-fit:cover" class="rounded me-2" />
+                                            }
+                                            <div class="fw-semibold">@item.Product?.Name</div>
+                                        </div>
+                                    </td>
+                                    <td>@item.Quantity</td>
+                                    <td>@Currency.FormatPrice(item.UnitPrice)</td>
+                                    <td class="text-end">@Currency.FormatPrice(item.Quantity * item.UnitPrice)</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="3" class="text-end">@T["Total"]:</th>
+                                <th class="text-end text-primary">@Currency.FormatPrice(Model.TotalAmount)</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-light"><h5 class="mb-0"><i class="fas fa-cog"></i> @T["UpdateStatus"]</h5></div>
+                <div class="card-body">
+                    <form asp-action="UpdateStatus" asp-route-id="@Model.Id" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="row align-items-end">
+                            <div class="col-md-8">
+                                <label class="form-label fw-semibold">@T["NewStatus"]</label>
+                                <select name="status" class="form-select">
+                                    <option value="0" selected="@(Model.Status == TechShop.Models.OrderStatus.Pending)">@T["Pending"]</option>
+                                    <option value="1" selected="@(Model.Status == TechShop.Models.OrderStatus.Processing)">@T["Processing"]</option>
+                                    <option value="2" selected="@(Model.Status == TechShop.Models.OrderStatus.Shipped)">@T["Shipped"]</option>
+                                    <option value="3" selected="@(Model.Status == TechShop.Models.OrderStatus.Delivered)">@T["Delivered"]</option>
+                                    <option value="4" selected="@(Model.Status == TechShop.Models.OrderStatus.Cancelled)">@T["Cancelled"]</option>
+                                </select>
+                                <small class="text-muted">@T["StockCancelNote"]</small>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-save"></i> @T["UpdateStatus"]
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-header bg-light"><h6 class="mb-0"><i class="fas fa-user"></i> @T["CustomerLabel"]</h6></div>
+                <div class="card-body">
+                    <p class="mb-1"><strong>@T["NameLabel"]:</strong> @Model.User?.FullName</p>
+                    <p class="mb-1"><strong>@T["EmailLabel"]:</strong> @Model.User?.Email</p>
+                    <p class="mb-1"><strong>@T["Phone"]:</strong> @Model.PhoneNumber</p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-header bg-light"><h6 class="mb-0"><i class="fas fa-info-circle"></i> @T["OrderInfo"]</h6></div>
+                <div class="card-body">
+                    <p class="mb-1"><strong>@T["Date"]:</strong> @Model.OrderDate.ToLocalTime().ToString("g")</p>
+                    <p class="mb-1"><strong>@T["PaymentLabel"]:</strong>
+                        @(Model.PaymentMethod == TechShop.Models.PaymentMethod.CashOnDelivery ? T["CashOnDelivery"] : T["CreditCard"])
+                    </p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-light"><h6 class="mb-0"><i class="fas fa-truck"></i> @T["ShippingLabel"]</h6></div>
+                <div class="card-body">
+                    <p class="mb-2">@Model.ShippingAddress</p>
+                    @if (!string.IsNullOrWhiteSpace(Model.Notes))
+                    {
+                        <hr />
+                        <p class="mb-1"><strong>@T["NotesLabel"]:</strong></p>
+                        <p class="text-muted small">@Model.Notes</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

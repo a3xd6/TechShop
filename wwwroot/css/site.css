@@ -1,0 +1,262 @@
+/* TechShop Custom Styles */
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9fafb;
+    color: #1f2937;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+main {
+    min-height: calc(100vh - 250px);
+}
+
+/* Navbar */
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+.nav-link {
+    transition: opacity 0.2s;
+}
+
+.nav-link:hover {
+    opacity: 0.85;
+}
+
+/* Product Card */
+.product-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: none;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.product-img-wrap {
+    position: relative;
+    overflow: hidden;
+    background-color: #f3f4f6;
+    aspect-ratio: 1 / 1;
+}
+
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.05);
+}
+
+/* Category card */
+.category-card {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.category-card:hover {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2) !important;
+}
+
+.category-card:hover h5,
+.category-card:hover i {
+    color: white !important;
+}
+
+.category-card:hover i {
+    color: #fbbf24 !important;
+}
+
+/* Hero */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+    bottom: -50px;
+    right: -50px;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+}
+
+/* Buttons — use theme variables (set in _Layout) */
+.btn-primary {
+    background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-primary-light) 100%);
+    border: none;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--theme-primary-dark) 0%, var(--theme-primary) 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    color: white;
+}
+
+/* Outline buttons and text-primary use theme too */
+.btn-outline-primary {
+    color: var(--theme-primary);
+    border-color: var(--theme-primary);
+}
+.btn-outline-primary:hover {
+    background-color: var(--theme-primary);
+    border-color: var(--theme-primary);
+}
+
+.text-primary { color: var(--theme-primary) !important; }
+.bg-primary  { background-color: var(--theme-primary) !important; }
+.border-primary { border-color: var(--theme-primary) !important; }
+
+/* Category card hover */
+.category-card:hover {
+    background: linear-gradient(135deg, var(--theme-primary-dark) 0%, var(--theme-primary) 100%) !important;
+}
+
+/* Form focus ring */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--theme-primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+    border: none;
+    color: white;
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+    color: white;
+}
+
+/* Cards */
+.card {
+    border-radius: 12px;
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+}
+
+
+
+/* Tables */
+.table thead th {
+    border-bottom: 2px solid #e5e7eb;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+/* Badge cart count */
+#cart-count {
+    font-size: 0.7rem;
+    min-width: 18px;
+}
+
+/* Footer */
+.footer {
+    flex-shrink: 0;
+}
+
+.footer a:hover {
+    text-decoration: underline !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card, .alert {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .display-3 { font-size: 2.5rem; }
+    .display-5 { font-size: 1.75rem; }
+}
+
+/* Validation */
+.is-invalid {
+    border-color: #dc3545 !important;
+}
+
+.text-danger.small {
+    font-size: 0.875em;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Spinner overlay */
+.spinner-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* RTL adjustments for Arabic */
+[dir="rtl"] body {
+    font-family: 'Tahoma', 'Segoe UI', Arial, sans-serif;
+}
+
+[dir="rtl"] .navbar-brand i {
+    margin-left: 0.5rem;
+    margin-right: 0;
+}
+
+[dir="rtl"] .me-2, [dir="rtl"] .me-3 {
+    margin-right: 0 !important;
+    margin-left: 0.5rem !important;
+}
+
+[dir="rtl"] .ms-2 {
+    margin-left: 0 !important;
+    margin-right: 0.5rem !important;
+}
+
+/* Keep phone numbers and card numbers LTR even in Arabic */
+[dir="rtl"] input[type="tel"],
+[dir="rtl"] input[name*="Phone"],
+[dir="rtl"] input[name*="Card"],
+[dir="rtl"] input[name*="CVV"],
+[dir="rtl"] input[name*="ExpiryDate"] {
+    direction: ltr;
+    text-align: left;
+}
+
+/* Language switcher: a bit wider on dropdown */
+.dropdown-menu .dropdown-item.active {
+    background-color: #2563eb;
+    color: white;
+}
